@@ -1,0 +1,142 @@
+<core:FragmentDefinition xmlns="sap.m"
+xmlns:core = "sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:up="sap.m.upload">
+
+    <VBox id="idVbox1">
+        <f:SimpleForm title ="Change Employee Details" id="idSF1" editable="true" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" emptySpanL="3" emptySpanM="3" columnsL="3" columnsM="3">
+            <f:content>
+                <Label id="idlablE1" text="Employee Id" required="true"></Label>
+                <Input id="idIpE1" value="{Empid}"></Input>
+                <Label id="idlablN1" text="Employee Name" required="true"></Label>
+                <Input id="idIpN1" value="{Name}"></Input>
+                <Label id="idlablD1" text="Employee Designation" required="true"></Label>
+                <Input id="idIpD1" value="{Desig}"></Input>
+                <Label id="idlablS1" text="Employee Skill" required="true"></Label>
+                <Input id="idIpS1" value="{Skill}"></Input>
+                <Label id="idlablEm1" text="Employee Email" required="true"></Label>
+                <Input id="idIpEm1" value="{Email}"></Input>
+                <Label id="idlablP1" text="Employee Phone" required="true"></Label>
+                <Input id="idIpP1" value="{Phone}"></Input>
+                <Label id="idlablSl1" text="Employee Salary" required="true"></Label>
+                <Input id="idIpSl1" value="{Salary}"></Input>
+                <Label id="idlablDo1" text="Employee DOJ" required="true"></Label>
+                <DatePicker id="idIpDo1" value="{path:'Doj', formatter:'.f.formatDate'}"></DatePicker>
+                <!-- <DatePicker id="idIpDo1" value="{Doj}"></DatePicker> -->
+                <Label id="idlablSt1" text="Employee Status" required="true"></Label>
+                <Input id="idIpSt1" value="{Status}"></Input>
+                <Label id="idlablR1" text="Employee Rating" required="true"></Label>
+                <RatingIndicator id="idIpR1" value="{Rating}"></RatingIndicator>
+            </f:content>
+        </f:SimpleForm>
+
+        <Table id="idTablp1" items="{prjModel>/aProjects}">
+            <headerToolbar>
+                <Toolbar id="idTolbr">
+                    <Title id="idtiTl" text="Add Projects"></Title>
+                    <ToolbarSeparator id="idTbS"></ToolbarSeparator>
+                    <Button id="idBtnAdd" icon="sap-icon://add" type="Emphasized" press="onAddRow"></Button>
+                </Toolbar>
+            </headerToolbar>
+            <columns>
+                <Column id="idCP1">
+                    <Text id="idTxtP1" text="Employee ID"></Text>
+                </Column>
+                <Column id="idCP2">
+                    <Text id="idTxtP2" text="Project Code"></Text>
+                </Column>
+                <Column id="idCP3">
+                    <Text id="idTxtP3" text="Client Name"></Text>
+                </Column>
+                <Column id="idCP4">
+                    <Text id="idTxtP4" text="Project Name"></Text>
+                </Column>
+                <Column id="idCP5">
+                    <Text id="idTxtP5" text="Project Description"></Text>
+                </Column>
+                <Column id="idCP6">
+                    <Text id="idTxtP6" text="Team Size"></Text>
+                </Column>
+                <Column id="idCP7">
+                    <Text id="idTxtP7" text="Delete"></Text>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem id="idClI2">
+                    <cells>
+                        <Input id="idTxtc1" value="{prjModel>Empid}"></Input>
+                        <Input id="idTxtc2" value="{prjModel>Prjcode}"></Input>
+                        <Input id="idTxtc3" value="{prjModel>Clientname}"></Input>
+                        <Input id="idTxtc4" value="{prjModel>Prjname}"></Input>
+                        <Input id="idTxtc5" value="{prjModel>Prjdesc}"></Input>
+                        <Input id="idTxtc6" value="{prjModel>Teamsize}"></Input>
+                        <Button id="idBtnD" icon="sap-icon://delete" type="Reject" press="onDelRow"></Button>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+        <Table id="idTablp2" items="{editPrjModel>/results}">
+            <headerToolbar>
+                <Toolbar id="idTolbr1">
+                    <Title id="idtiT2" text="Edit Projects"></Title>
+                    <ToolbarSeparator id="idTbS1"></ToolbarSeparator>
+                    <Button id="idBtnAdd1" icon="sap-icon://add" type="Emphasized" press="onAddRowE"></Button>
+                </Toolbar>
+            </headerToolbar>
+            <columns>
+                <Column id="idCP1e">
+                    <Text id="idTxtP1e" text="Employee ID"></Text>
+                </Column>
+                <Column id="idCP2e">
+                    <Text id="idTxtP2e" text="Project Code"></Text>
+                </Column>
+                <Column id="idCP3e">
+                    <Text id="idTxtP3e" text="Client Name"></Text>
+                </Column>
+                <Column id="idCP4e">
+                    <Text id="idTxtP4e" text="Project Name"></Text>
+                </Column>
+                <Column id="idCP5e">
+                    <Text id="idTxtP5e" text="Project Description"></Text>
+                </Column>
+                <Column id="idCP6e">
+                    <Text id="idTxtP6e" text="Team Size"></Text>
+                </Column>
+                <Column id="idCP7e">
+                    <Text id="idTxtP7e" text="Delete"></Text>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem id="idClI2e">
+                    <cells>
+                        <Input id="idTxtc1e" value="{editPrjModel>Empid}"></Input>
+                        <Input id="idTxtc2e" value="{editPrjModel>Prjcode}"></Input>
+                        <Input id="idTxtc3e" value="{editPrjModel>Clientname}"></Input>
+                        <Input id="idTxtc4e" value="{editPrjModel>Prjname}"></Input>
+                        <Input id="idTxtc5e" value="{editPrjModel>Prjdesc}"></Input>
+                        <Input id="idTxtc6e" value="{editPrjModel>Teamsize}"></Input>
+                        <Button id="idBtnDe" icon="sap-icon://delete" type="Reject" press="onDelRowE"></Button>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+        <f:SimpleForm title ="Add the Profile Photo" id="idSF3" editable="true" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" emptySpanL="3" emptySpanM="3" columnsL="3" columnsM="3">
+            <f:content>
+                <Label id="idLablp" text="Select the Photo"></Label>
+                <u:FileUploader id="idFupd" uploadUrl="/sap/opu/odata/sap/ZB70_EMP_SRV/PhotoSet" sendXHR="true" useMultipart="false" change="onChangF" uploadComplete="onUpldComplete"></u:FileUploader>
+                <Label id="iddummy"></Label>
+                <Button id="idBtnp" icon="sap-icon://upload" type="Emphasized" press="onPhoto" width="150px" text="upload"></Button>
+            </f:content>
+        </f:SimpleForm>
+
+        <Panel id="idPanl1" headerText="Upload Resumes">
+            <up:UploadSet id="idUs" uploadUrl="/sap/opu/odata/sap/ZB70_EMP_SRV/ResumeSet" uploadCompleted="onUpdC" instantUpload="false"></up:UploadSet>
+            <FlexBox id="idFlxb" justifyContent="End">
+                <Button id="idBtnUpd" text="Start Upload Resumes" type="Emphasized" press="onUresumes"></Button>
+            </FlexBox>
+        </Panel>
+    </VBox>
+</core:FragmentDefinition>

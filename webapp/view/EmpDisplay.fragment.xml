@@ -1,0 +1,77 @@
+<core:FragmentDefinition xmlns="sap.m"
+xmlns:core = "sap.ui.core"
+    xmlns:f="sap.ui.layout.form">
+    <VBox id="idVbox">
+
+        <HBox id="idHbx1">
+            <!-- <Image id="idImg" width="300px" height="350px" src="/sap/opu/odata/sap/ZB70_EMP_SRV/PhotoSet('{Empid}')/$value"></Image> -->
+            <Avatar id="idAvtr" src="/sap/opu/odata/sap/ZB70_EMP_SRV/PhotoSet('{Empid}')/$value" displaySize="XL" active="true" press="onPhotoD"></Avatar>
+            <VBox id="idVbx1" class="sapUiMediumMargin">
+                <Text id="idTxt001" text="{Name}"></Text>
+                <Text id="idTxt002" text="{Desig}"></Text>
+            </VBox>
+        </HBox>
+
+        <f:SimpleForm title="Display Employee Details" id="idSF2" editable="true" layout="ResponsiveGridLayout" labelSpanL="4" labelSpanM="4" emptySpanL="3" emptySpanM="3" columnsL="3" columnsM="3">
+            <f:content>
+                <Label id="idlablE1z" text="Employee Id"></Label>
+                <Text id="idIpE1z" text="{Empid}"></Text>
+                <Label id="idlablN1z" text="Employee Name"></Label>
+                <Text id="idIpN1z" text="{Name}"></Text>
+                <Label id="idlablD1z" text="Employee Designation"></Label>
+                <Text id="idIpD1z" text="{Desig}"></Text>
+                <Label id="idlablS1z" text="Employee Skill"></Label>
+                <Text id="idIpS1z" text="{Skill}"></Text>
+                <Label id="idlablEm1z" text="Employee Email"></Label>
+                <Text id="idIpEm1z" text="{Email}"></Text>
+                <Label id="idlablP1z" text="Employee Phone"></Label>
+                <Text id="idIpP1z" text="{Phone}"></Text>
+                <Label id="idlablSl1z" text="Employee Salary"></Label>
+                <Text id="idIpSl1z" text="{Salary}"></Text>
+                <Label id="idlablDo1z" text="Employee DOJ"></Label>
+                <Text id="idIpDo1z" text="{path:'Doj', formatter:'.f.formatDate'}"></Text>
+                <Label id="idlablSt1z" text="Employee Status"></Label>
+                <Text id="idIpSt1z" text="{Status}"></Text>
+                <Label id="idlablR1z" text="Employee Rating"></Label>
+                <RatingIndicator id="idIpR1z" value="{Rating}" enabled="false"></RatingIndicator>
+            </f:content>
+        </f:SimpleForm>
+        <ScrollContainer id="idSCc" vertical="true" horizontal="true">
+            <Table id="idTablP" items="{toProjects}" headerText="Project Information">
+
+                <columns>
+                    <Column id="idColp1" width="10rem">
+                        <Text id="idTxtp1" text="Employee Id"></Text>
+                    </Column>
+                    <Column id="idColp2" width="10rem">
+                        <Text id="idTxtp2" text="Project code"></Text>
+                    </Column>
+                    <Column id="idColp3" width="10rem">
+                        <Text id="idTxtp3" text="Client Name"></Text>
+                    </Column>
+                    <Column id="idColp4" width="10rem">
+                        <Text id="idTxtp4" text="Project Name"></Text>
+                    </Column>
+                    <Column id="idColp5" width="30rem">
+                        <Text id="idTxtp5" text="Project Description"></Text>
+                    </Column>
+                    <Column id="idColp6" width="10rem">
+                        <Text id="idTxtp6" text="Team Size"></Text>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem id="idClI">
+                        <cells>
+                            <Text id="idTxtip1" text="{Empid}"></Text>
+                            <Text id="idTxtip2" text="{Prjcode}"></Text>
+                            <Text id="idTxtip3" text="{Clientname}"></Text>
+                            <Text id="idTxtip4" text="{Prjname}"></Text>
+                            <Text id="idTxtip5" text="{Prjdesc}"></Text>
+                            <Text id="idTxtip6" text="{Teamsize}"></Text>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </ScrollContainer>
+    </VBox>
+</core:FragmentDefinition>
